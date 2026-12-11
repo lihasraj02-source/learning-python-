@@ -1,25 +1,15 @@
-# Tech Society Applicant Tracker
+# Tech Society Applicant Tracker & Validator
 
-A command-line student society management system built purely on Object-Oriented Programming (OOP) concepts[cite: 10]. This project is designed to manage applicant states, track recruitment statuses, and enforce society-wide rules efficiently[cite: 10].
+A Python command-line application built using **Object-Oriented Programming (OOP)** and **Regular Expressions (`re`)** to manage, validate, and display student applications for a college tech society.
 
-## Core Features
-* **State Management**: Utilizes instance variables to maintain unique data per applicant, while class variables track global states like total applicant counts and recruitment caps[cite: 10, 11].
-* **Encapsulation**: Keeps evaluation logic and status transitions strictly within class methods to prevent external interference[cite: 10].
-* **Data Validation**: Automatically verifies institutional formatting for roll numbers before object creation[cite: 10].
+*(Note: While you mentioned learning data visualization, this script is a CLI-based OOP & Regex utility rather than a visualization project—so the README below is tailored accurately to what this code actually does!)*
 
-## Class Architecture
+---
 
-### 1. `Applicant` Class
-The core entity representing an individual student applying for a position[cite: 10].
-* **Instance Variables**: Stores Name, Roll Number, Technical Domain, and Status (default: "Under Review")[cite: 10].
-* **Class Variable**: `Total Count` (increments automatically upon new instantiation)[cite: 10].
-* **Instance Method**: `Evaluate Score` (accepts interview score and updates status to "Accepted", "Probation", or "Rejected")[cite: 10].
-* **Static Method**: `Validate Roll No` (verifies the roll number is exactly 8 digits)[cite: 10].
-* **Class Method**: `Alternative Init` (parses a comma-separated string to return a fully formed Applicant instance)[cite: 10].
+## ✨ Features
 
-### 2. `SocietyTracker` Class
-The aggregate manager class responsible for housing the roster and enforcing operational rules[cite: 11].
-* **Instance Variables**: Stores Society Name and the Registry State (a list holding verified Applicant objects)[cite: 11].
-* **Class Variable**: `Recruitment Quota` (global cap for inducted students)[cite: 11].
-* **Instance Method**: `Register Applicant` (checks current registry size against the quota and appends the applicant if space permits)[cite: 11].
-* **Class Method**: `Update Quota` (modifies the global recruitment limit)[cite: 11].
+* **OOP-Based Applicant Modeling:** Encapsulates applicant attributes (`name`, `rollno`, `year`, `number`, `mail_id`) inside an `Applicant` class and tracks all valid instances in a class-level registry (`applicant_details`).
+* **Roll Number Validation:** Uses a `@staticmethod` (`valid_rollno`) to verify that entered roll numbers meet the required 8-character length.
+* **KIIT Email Validation:** Includes a regex-powered `@staticmethod` (`valid_mail`) to validate official institutional email addresses matching the numeric `@kiit.ac.in` format.
+* **Batch CLI Entry:** Prompts the user for the number of applicants to register and sequentially collects their details via terminal input.
+* **Formatted Record Display:** Supports viewing individual applicant profiles (`show_applicant`) as well as listing all stored applicants at once (`show_all_applicant`).
